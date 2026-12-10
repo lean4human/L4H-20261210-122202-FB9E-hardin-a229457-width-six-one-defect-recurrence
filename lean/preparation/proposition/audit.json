@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET 1,1 fixes the first row count at one. Lean defines the empty grid as well and its defect count is zero.",
+      "clause": "array-count",
+      "conclusion": "The result of the definition is the number a(n) of arrays, rather than the number of possible defect positions.",
+      "definitions": "A function Fin n × Fin 6 → Fin 3 lists one array, and the filtered Finset cardinality counts each satisfying function once.",
+      "dependencies": "Finset.univ, Fin, and List.ofFn provide the finite function space and the list of its rows under Mathlib.",
+      "hypotheses": "The two filters require exactly one defect and the row-major first-appearance condition. Width and palette are fixed in the type.",
+      "nonvacuity": "The first OEIS example starts with rows 011212, 120101 and 212020. Repeating the latter two alternately extends this canonical array with its unique defect to every positive row count.",
+      "quantifiers": "The definition ranges over all arrays of each positive row count. The recurrence uses a subset of those indices.",
+      "scope_and_credit": "OEIS A229457 NAME supplies the count attributed to R. H. Hardin. The later TrureTuring a uses the same array domain and filters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one row the tail is empty, so only its five horizontal bonds are inspected. The empty row list contributes zero.",
+      "clause": "defect-count",
+      "conclusion": "The initial horizontal count and the successive vertical plus horizontal counts sum each equal-colour unordered pair once.",
+      "definitions": "A bond contributes one exactly when the two endpoint values agree. Filtering the set of its column pairs counts such bonds.",
+      "dependencies": "The total combines hardinA229457BondDefects, hardinA229457TailDefects and hardinA229457Defects.",
+      "hypotheses": "The endpoints must be distinct, horizontally or vertically adjacent cells, with one column or row step respectively.",
+      "nonvacuity": "The first row 011212 in the OEIS example contains exactly one equal adjacent pair, at its second and third entries.",
+      "quantifiers": "The defect test ranges over every horizontal bond in each row and every vertical bond between consecutive rows.",
+      "scope_and_credit": "Hardin calls the condition exactly one mistake. The archive identifies a mistake with a monochromatic nearest-neighbour bond.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell in a nonempty grid must be zero. A later cell with value two requires both zero and one to precede it.",
+      "clause": "canonical-order",
+      "conclusion": "The predicate holds exactly when first appearances occur in increasing order among an initial segment of the allowed colours.",
+      "definitions": "The lifted order from finProdFinEquiv compares ranks 6i+j for row i and column j. Earlier cells are strictly smaller in that order.",
+      "dependencies": "Mathlib supplies the finite product equivalence and its lifted order. The filter checks the resulting universal predicate.",
+      "hypotheses": "The scan starts at the top row and moves left to right before moving to the next row. The same rule applies to each occurrence.",
+      "nonvacuity": "The example starts 0, 1, 1, 2, so the first occurrence of each of its colours has all smaller colours earlier.",
+      "quantifiers": "For every cell and every strictly smaller colour, the predicate requires an earlier cell realizing that colour.",
+      "scope_and_credit": "Row-major order with colours introduced from zero is stated in NAME and expanded with the same ranking in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest horizontal step goes from zero-based column four to five. The recursion ends at the last row.",
+      "clause": "free-boundaries",
+      "conclusion": "The two bond sets and the recursion over consecutive rows enumerate the free rectangular square-lattice bonds exactly.",
+      "definitions": "castSucc and succ of j in Fin 5 give column indices j and j+1. The vertical column pairs are (j,j) for j in Fin 6.",
+      "dependencies": "The fixed finite sets use Fin embeddings. The tail defect recursion applies the vertical set only to successive rows.",
+      "hypotheses": "The rectangle uses free boundaries, with adjacency stepping one coordinate while keeping the other coordinate fixed.",
+      "nonvacuity": "The one-row case already has five possible bond locations. At each row extension there are six vertical bonds.",
+      "quantifiers": "Within each row the column index runs through the five consecutive pairs. Each consecutive pair of rows is joined in all six columns.",
+      "scope_and_credit": "NAME specifies horizontal and vertical connection. The frozen archive makes the free-boundary interpretation explicit at lines 31–39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A grid using only zero and one can satisfy the order rule. A grid containing two needs earlier occurrences of zero and one.",
+      "clause": "colour-support",
+      "conclusion": "Using fewer than three colours is allowed by the order predicate. The independent defect test still must equal one.",
+      "definitions": "Fin 3 is the allowed palette. The canonical predicate enforces first appearance for the colours that are present.",
+      "dependencies": "The filter conjoins hardinA229457Canonical and the defect constraint. There is no surjectivity test.",
+      "hypotheses": "The text permits a colour to be absent provided colour introduction follows the increasing-order requirement.",
+      "nonvacuity": "The one-row array 011010 is canonical with exactly one equal-neighbour pair and does not use colour two.",
+      "quantifiers": "The implication is tested for every cell but asks for earlier values only when they are strictly smaller than that cell value.",
+      "scope_and_credit": "The reading follows Hardin’s phrase colours introduced in row-major order and the archive explanation at line 48.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero the smallest argument is two. Every count is defined and the negative coefficients keep their integer meaning.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The subtractions in the displayed recurrence are ordinary integer subtractions, matching all signed OEIS coefficients.",
+      "definitions": "The explicit cast of the left-hand cardinality fixes the equality in ℤ, with coercions for the remaining counts.",
+      "dependencies": "The ambient integer type and coercion from natural cardinals are supplied by Mathlib.",
+      "hypotheses": "The terms use exact integer arithmetic on counts. Some signed coefficients are negative.",
+      "nonvacuity": "The integer equality is required at t = 0 and at every later shift with no extra mathematical premise.",
+      "quantifiers": "At each natural shift t, both sides describe counts evaluated at natural row counts and compared as integers.",
+      "scope_and_credit": "The algebraic interpretation is faithful to the OEIS formula and is explicit in the pinned HardinA229457Strip.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shift zero is precisely n = 16 and refers to the values at indices 2 through 15, consistent with the OEIS offset of one.",
+      "clause": "recurrence",
+      "conclusion": "The exact equality matches the fourteen signed coefficients at lags one through fourteen, from 60 at lag one to −266256 at lag fourteen.",
+      "definitions": "The left side counts t+16 rows and the right side uses the same count for offsets t+15 through t+2.",
+      "dependencies": "The statement uses only the frozen count, natural addition, integer casts, and integer algebra. The cited proof is a separate artifact.",
+      "hypotheses": "The index bound is built into the shift. The subject is the fixed width-six, one-defect canonical count.",
+      "nonvacuity": "The first OEIS example starts with rows 011212, 120101 and 212020. Repeating the latter two alternately extends this canonical array with its unique defect to every positive row count.",
+      "quantifiers": "For every integer n ≥ 16 there is a unique natural t = n − 16, and every natural t yields such an n.",
+      "scope_and_credit": "The OEIS FORMULA is Hardin’s empirical assertion. TrureTuring issue #31660 registers it and the fixed result proves it in that direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc76e2faa8c4c80d60db7b735d0b8c36f1206005078e37c8c2043ad0bf971206",
+  "repository": "lean4human/L4H-20261210-122202-FB9E-hardin-a229457-width-six-one-defect-recurrence",
+  "reviewer_operation": "site-review-OZiVkWf_XpuSWQm1bpYNHLLZyXVuGvixq7GzNQJbxcY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README original statement and assumptions together specify the positive row domain, width and colour palette, free nearest-neighbour bonds, exactly one defect, row-major introduction and optional colours, and the entire signed integer recurrence for every index at least sixteen. The seven clauses account for these requirements against the exact Target.lean substrings. OEIS A229457 NAME, OFFSET and its sole empirical FORMULA provide the source, with AUTHOR identifying R. H. Hardin. The remaining entry material is numerical data, examples, attribution and cross-references. The cited TrureTuring theorem supplies a proof of the same recurrence.",
+  "source_digest": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad",
+  "target_id": "proposition"
+}
