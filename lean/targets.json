@@ -24,6 +24,30 @@
           "value": "给定下标 2 至 15 的值，递推式用前十四项确定每个更大行数的单缺陷计数。在三状态反铁磁 Potts 模型中，这对应恰有一条同色边的构型，整体重标记颜色的构型只计一次。"
         }
       },
+      "review": {
+        "boundary_cases": "The first recurrence index is sixteen with smallest referenced index two. The previous count definition at one has five horizontal and zero vertical bonds.",
+        "correspondence": {
+          "conclusion": "The fourteen signed terms in the recurrence equal the designated count in the integers at every row count of sixteen or greater.",
+          "correspondence": "With n = t + 16, the lag k term of the preserved OEIS formula uses exactly the Lean argument t + (16 − k).",
+          "definitions": "The target uses a finite type for arrays, two free-boundary bond sets, an exact defect counter and the row-major colour predicate.",
+          "hypotheses": "The row count is positive for the sequence. The arrays have six columns, use values zero through two and have exactly one equal neighbouring pair.",
+          "reviewer": "site-review-OZiVkWf_XpuSWQm1bpYNHLLZyXVuGvixq7GzNQJbxcY",
+          "scope": "The assertion concerns width six, exactly one defect, free boundaries and the stated recurrence. The OEIS entry presents it as empirical, and TrureTuring has a fixed formal proof.",
+          "source_statement": "OEIS A229457 NAME and OFFSET specify the count. Its sole FORMULA line is the empirical fourteen-term recurrence for n > 15."
+        },
+        "dependencies": "The target imports Mathlib for finite enumeration, ordered finite products and integer arithmetic. The separate solution imports the pinned TrureTuring theorem and identifies the two literal counts.",
+        "domains": "The source row indices are positive integers and the Lean count takes natural row indices. The recurrence arithmetic is in ℤ after coercing the literal counts.",
+        "evidence": {
+          "audit_sha256": "93a34b91928d00160ffc64a3181bda67581c58fbf380e11dac740acecdc5964c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc76e2faa8c4c80d60db7b735d0b8c36f1206005078e37c8c2043ad0bf971206"
+        },
+        "nonvacuity": "The first OEIS example starts with rows 011212, 120101 and 212020. Repeating the latter two alternately extends this canonical array with its unique defect to every positive row count.",
+        "preparer": "site-publication-2a651eb1213107fc7903fc15f1d98d2bc45176b3",
+        "reviewer": "site-review-OZiVkWf_XpuSWQm1bpYNHLLZyXVuGvixq7GzNQJbxcY",
+        "source_sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad",
+        "target_digest": "5f9f71b739d58a434e8dfad0bb86789a1b4723d5b38b474bcaf27312a3dbd049"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2a651eb1213107fc7903fc15f1d98d2bc45176b3",
         "sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f9f71b739d58a434e8dfad0bb86789a1b4723d5b38b474bcaf27312a3dbd049"
     }
   }

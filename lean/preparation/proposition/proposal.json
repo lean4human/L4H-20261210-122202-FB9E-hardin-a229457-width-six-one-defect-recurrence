@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that have exactly one defect and introduce colours in row-major order.",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def hardinA229457Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    hardinA229457Defects (List.ofFn fun i j => f (i, j)) = 1 ∧\n      hardinA229457Canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A defect is an unordered pair of horizontally or vertically adjacent cells with equal entries.",
+      "id": "defect-count",
+      "lean_fragment": "def hardinA229457BondDefects (bonds : Finset (Fin 6 × Fin 6))\n    (r s : Fin 6 → Fin 3) : ℕ :=\n  (bonds.filter fun e => r e.1 = s e.2).card\n\n/-- Count all new defects when rows are appended to an existing row. -/\ndef hardinA229457TailDefects : (Fin 6 → Fin 3) → List (Fin 6 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rows =>\n      hardinA229457BondDefects hardinA229457Vertical r s +\n        hardinA229457BondDefects hardinA229457Horizontal s s +\n        hardinA229457TailDefects s rows\n\ndef hardinA229457Defects : List (Fin 6 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rows =>\n      hardinA229457BondDefects hardinA229457Horizontal r r +\n        hardinA229457TailDefects r rows",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the scan from left to right within each row, starting at the top row, a colour may occur only after every smaller colour has occurred.",
+      "id": "canonical-order",
+      "lean_fragment": "def hardinA229457Canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  letI : LT (Fin n × Fin 6) :=\n    (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The grid has free boundaries. Horizontal and vertical neighbours differ by one in their column or row coordinate, respectively, and agree in the other coordinate.",
+      "id": "free-boundaries",
+      "lean_fragment": "def hardinA229457Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\n/-- Vertical bonds between two consecutive rows. -/\ndef hardinA229457Vertical : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 6 => (j, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Colours need only obey the stated order when they occur.",
+      "id": "colour-support",
+      "lean_fragment": "def hardinA229457Canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  letI : LT (Fin n × Fin 6) :=\n    (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardinA229457Count (t + 16) : ℤ) =\n      60 * hardinA229457Count (t + 15) - 1482 * hardinA229457Count (t + 14) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\geq 16$?\n\n$$\n\\begin{aligned}\na(n)={}&60a(n-1)-1482a(n-2)+20016a(n-3)-167163a(n-4)\\\\\n &+924894a(n-5)-3537110a(n-6)+9593166a(n-7)-18693789a(n-8)\\\\\n &+26218062a(n-9)-26188161a(n-10)+18139608a(n-11)-8262712a(n-12)\\\\\n &+2220864a(n-13)-266256a(n-14).\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardinA229457Count (t + 16) : ℤ) =\n      60 * hardinA229457Count (t + 15) - 1482 * hardinA229457Count (t + 14) +\n      20016 * hardinA229457Count (t + 13) - 167163 * hardinA229457Count (t + 12) +\n      924894 * hardinA229457Count (t + 11) - 3537110 * hardinA229457Count (t + 10) +\n      9593166 * hardinA229457Count (t + 9) - 18693789 * hardinA229457Count (t + 8) +\n      26218062 * hardinA229457Count (t + 7) - 26188161 * hardinA229457Count (t + 6) +\n      18139608 * hardinA229457Count (t + 5) - 8262712 * hardinA229457Count (t + 4) +\n      2220864 * hardinA229457Count (t + 3) - 266256 * hardinA229457Count (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a651eb1213107fc7903fc15f1d98d2bc45176b3",
+  "reading": {
+    "en": {
+      "contribution": "The target counts the literal arrays with free boundaries and row-major colour introduction and asks for the exact integer recurrence at all indices from sixteen onward.",
+      "credit": "The empirical recurrence appears in R. H. Hardin’s OEIS A229457 entry, dated 24 September 2013. The pinned TrureTuring declaration proves that recurrence for the same count.",
+      "motivation": "A fourteen-term recurrence determines all later one-defect counts from the values at indices two through fifteen.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that have exactly one defect and introduce colours in row-major order. A defect is an unordered pair of horizontally or vertically adjacent cells with equal entries. In the scan from left to right within each row, starting at the top row, a colour may occur only after every smaller colour has occurred.\n\nDoes the following recurrence hold for every integer $n\\geq 16$?\n\n$$\n\\begin{aligned}\na(n)={}&60a(n-1)-1482a(n-2)+20016a(n-3)-167163a(n-4)\\\\\n &+924894a(n-5)-3537110a(n-6)+9593166a(n-7)-18693789a(n-8)\\\\\n &+26218062a(n-9)-26188161a(n-10)+18139608a(n-11)-8262712a(n-12)\\\\\n &+2220864a(n-13)-266256a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence for width-six three-colour strips with one defect (OEIS A229457)"
+    },
+    "zh": {
+      "contribution": "形式化目标直接数自由边界、按行引入颜色且恰有一个缺陷的宽六数组，要求从下标十六起恒成立的整数递推。",
+      "credit": "经验递推载于 R. H. Hardin 署期 2013 年 9 月 24 日的 OEIS A229457 条目。固定版本的 TrureTuring 声明证明的是同一计数的递推。",
+      "motivation": "给定下标二至十五的初值，这条十四阶递推决定其后所有单缺陷条带的计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $n\\times 6$ 数组个数。数组元素取自 $\\{0,1,2\\}$，恰有一个缺陷，且颜色按行优先顺序引入。缺陷指一对取值相同且在水平方向或竖直方向相邻的格子，每对只计一次。从最上面一行开始逐行扫描，每行从左到右。每次遇到一种颜色时，所有比它小的颜色都已在此前出现。\n\n下列递推式是否对每个整数 $n\\geq 16$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&60a(n-1)-1482a(n-2)+20016a(n-3)-167163a(n-4)\\\\\n &+924894a(n-5)-3537110a(n-6)+9593166a(n-7)-18693789a(n-8)\\\\\n &+26218062a(n-9)-26188161a(n-10)+18139608a(n-11)-8262712a(n-12)\\\\\n &+2220864a(n-13)-266256a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于宽度为 6 的单缺陷三色条带的递推式（OEIS A229457）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122202-FB9E-hardin-a229457-width-six-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first recurrence index is sixteen with smallest referenced index two. The previous count definition at one has five horizontal and zero vertical bonds.",
+    "correspondence": {
+      "conclusion": "The fourteen signed terms in the recurrence equal the designated count in the integers at every row count of sixteen or greater.",
+      "correspondence": "With n = t + 16, the lag k term of the preserved OEIS formula uses exactly the Lean argument t + (16 − k).",
+      "definitions": "The target uses a finite type for arrays, two free-boundary bond sets, an exact defect counter and the row-major colour predicate.",
+      "hypotheses": "The row count is positive for the sequence. The arrays have six columns, use values zero through two and have exactly one equal neighbouring pair.",
+      "reviewer": "site-review-OZiVkWf_XpuSWQm1bpYNHLLZyXVuGvixq7GzNQJbxcY",
+      "scope": "The assertion concerns width six, exactly one defect, free boundaries and the stated recurrence. The OEIS entry presents it as empirical, and TrureTuring has a fixed formal proof.",
+      "source_statement": "OEIS A229457 NAME and OFFSET specify the count. Its sole FORMULA line is the empirical fourteen-term recurrence for n > 15."
+    },
+    "dependencies": "The target imports Mathlib for finite enumeration, ordered finite products and integer arithmetic. The separate solution imports the pinned TrureTuring theorem and identifies the two literal counts.",
+    "domains": "The source row indices are positive integers and the Lean count takes natural row indices. The recurrence arithmetic is in ℤ after coercing the literal counts.",
+    "nonvacuity": "The first OEIS example starts with rows 011212, 120101 and 212020. Repeating the latter two alternately extends this canonical array with its unique defect to every positive row count.",
+    "preparer": "site-publication-2a651eb1213107fc7903fc15f1d98d2bc45176b3",
+    "reviewer": "site-review-OZiVkWf_XpuSWQm1bpYNHLLZyXVuGvixq7GzNQJbxcY",
+    "source_sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad",
+    "target_digest": "5f9f71b739d58a434e8dfad0bb86789a1b4723d5b38b474bcaf27312a3dbd049"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229457, FORMULA, the sole line marked “Empirical”, with n > 15. NAME defines the arrays, OFFSET is 1,1, and AUTHOR dates the entry.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry lists the recurrence as empirical. TrureTuring proves it for the literal canonical array count at every index n ≥ 16 in the cited fixed Lean declaration.",
+    "revision": "2a651eb1213107fc7903fc15f1d98d2bc45176b3",
+    "sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad"
+  },
+  "source_digest": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad",
+  "sources": {
+    "README.md": {
+      "sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Horizontal bonds within one row. -/\ndef hardinA229457Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\n/-- Vertical bonds between two consecutive rows. -/\ndef hardinA229457Vertical : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 6 => (j, j)\n\n/-- Count the bonds with equal colours at their two cells. -/\ndef hardinA229457BondDefects (bonds : Finset (Fin 6 × Fin 6))\n    (r s : Fin 6 → Fin 3) : ℕ :=\n  (bonds.filter fun e => r e.1 = s e.2).card\n\n/-- Count all new defects when rows are appended to an existing row. -/\ndef hardinA229457TailDefects : (Fin 6 → Fin 3) → List (Fin 6 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rows =>\n      hardinA229457BondDefects hardinA229457Vertical r s +\n        hardinA229457BondDefects hardinA229457Horizontal s s +\n        hardinA229457TailDefects s rows\n\ndef hardinA229457Defects : List (Fin 6 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rows =>\n      hardinA229457BondDefects hardinA229457Horizontal r r +\n        hardinA229457TailDefects r rows\n\n/-- Every smaller colour must occur before a cell in row-major order. -/\ndef hardinA229457Canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  letI : LT (Fin n × Fin 6) :=\n    (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\nnoncomputable def hardinA229457Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    hardinA229457Defects (List.ofFn fun i j => f (i, j)) = 1 ∧\n      hardinA229457Canonical f).card\n\n/-- Hardin's recurrence from index 16 onward, with integer arithmetic. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardinA229457Count (t + 16) : ℤ) =\n      60 * hardinA229457Count (t + 15) - 1482 * hardinA229457Count (t + 14) +\n      20016 * hardinA229457Count (t + 13) - 167163 * hardinA229457Count (t + 12) +\n      924894 * hardinA229457Count (t + 11) - 3537110 * hardinA229457Count (t + 10) +\n      9593166 * hardinA229457Count (t + 9) - 18693789 * hardinA229457Count (t + 8) +\n      26218062 * hardinA229457Count (t + 7) - 26188161 * hardinA229457Count (t + 6) +\n      18139608 * hardinA229457Count (t + 5) - 8262712 * hardinA229457Count (t + 4) +\n      2220864 * hardinA229457Count (t + 3) - 266256 * hardinA229457Count (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "5f9f71b739d58a434e8dfad0bb86789a1b4723d5b38b474bcaf27312a3dbd049"
+  },
+  "target_id": "proposition"
+}
