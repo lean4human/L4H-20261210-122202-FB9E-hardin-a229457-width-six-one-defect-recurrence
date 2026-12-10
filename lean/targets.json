@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122202-FB9E-hardin-a229457-width-six-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that have exactly one defect and introduce colours in row-major order. A defect is an unordered pair of horizontally or vertically adjacent cells with equal entries. In the scan from left to right within each row, starting at the top row, a colour may occur only after every smaller colour has occurred.\n\nDoes the following recurrence hold for every integer $n\\geq 16$?\n\n$$\n\\begin{aligned}\na(n)={}&60a(n-1)-1482a(n-2)+20016a(n-3)-167163a(n-4)\\\\\n &+924894a(n-5)-3537110a(n-6)+9593166a(n-7)-18693789a(n-8)\\\\\n &+26218062a(n-9)-26188161a(n-10)+18139608a(n-11)-8262712a(n-12)\\\\\n &+2220864a(n-13)-266256a(n-14).\n\\end{aligned}\n$$",
+          "title": "Hardin’s recurrence for width-six three-colour strips with one defect (OEIS A229457)",
+          "value": "With the values at indices 2 through 15, the recurrence determines the one-defect counts at every larger row count using fourteen preceding terms. In the three-state antiferromagnetic Potts model this counts configurations with exactly one equal-colour bond, up to permutations of the colour labels."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $n\\times 6$ 数组个数。数组元素取自 $\\{0,1,2\\}$，恰有一个缺陷，且颜色按行优先顺序引入。缺陷指一对取值相同且在水平方向或竖直方向相邻的格子，每对只计一次。从最上面一行开始逐行扫描，每行从左到右。每次遇到一种颜色时，所有比它小的颜色都已在此前出现。\n\n下列递推式是否对每个整数 $n\\geq 16$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&60a(n-1)-1482a(n-2)+20016a(n-3)-167163a(n-4)\\\\\n &+924894a(n-5)-3537110a(n-6)+9593166a(n-7)-18693789a(n-8)\\\\\n &+26218062a(n-9)-26188161a(n-10)+18139608a(n-11)-8262712a(n-12)\\\\\n &+2220864a(n-13)-266256a(n-14).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于宽度为 6 的单缺陷三色条带的递推式（OEIS A229457）",
+          "value": "给定下标 2 至 15 的值，递推式用前十四项确定每个更大行数的单缺陷计数。在三状态反铁磁 Potts 模型中，这对应恰有一条同色边的构型，整体重标记颜色的构型只计一次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229457, FORMULA, the sole line marked “Empirical”, with n > 15. NAME defines the arrays, OFFSET is 1,1, and AUTHOR dates the entry.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry lists the recurrence as empirical. TrureTuring proves it for the literal canonical array count at every index n ≥ 16 in the cited fixed Lean declaration.",
+        "revision": "2a651eb1213107fc7903fc15f1d98d2bc45176b3",
+        "sha256": "8dcbd9658c9621c02d15ebbc07f68312d6a141184ed8545f1cd501435d4fc4ad"
+      },
+      "state": "preparing",
+      "target_digest": "5f9f71b739d58a434e8dfad0bb86789a1b4723d5b38b474bcaf27312a3dbd049"
+    }
+  }
 }
